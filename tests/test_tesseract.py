@@ -80,6 +80,8 @@ def test_3842b():
             print(f'test_3842b(): received exception: {e}')
             if 'No tessdata specified and Tesseract is not installed' in str(e):
                 pass
+            elif 'No tessdata specified and no match for:' in str(e):
+                pass
             else:
                 if pymupdf.mupdf_version_tuple < (1, 25, 4):
                     assert 'OCR initialisation failed' in str(e)
@@ -99,6 +101,8 @@ def test_3842():
         except Exception as e:
             print(f'test_3842(): received exception: {e}', flush=1)
             if 'No tessdata specified and Tesseract is not installed' in str(e):
+                pass
+            elif 'No tessdata specified and no match for:' in str(e):
                 pass
             elif 'Tesseract language initialisation failed' in str(e):
                 pass
